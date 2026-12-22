@@ -5,6 +5,6 @@ locals {
     Name = "${var.project}-${var.environment}"
   }
   Name = "${var.project}-${var.environment}"
-  # zone_id = data.aws_availability_zones.available
+  zone_id = slice(data.aws_availability_zones.available.names,0,2)
   
 }
