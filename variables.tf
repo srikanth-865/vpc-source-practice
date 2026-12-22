@@ -10,6 +10,7 @@ variable "project"{
  variable "vpc_tags"{
    default = {}
  }
+
  variable "gw_tags"{
    default ={}
  }
@@ -23,9 +24,11 @@ variable "project"{
  variable "database_subnet_tags"{
    default = {}
  }
+
+
 variable "public_subnet_cidr"{
    type = list
-    default = ["10.0.1.0/24","10.0.2.0/24"]
+    default = ["10.0.1.0/24","10.0.2.0/24"]  
 }
 variable "private_subnet_cidr"{
    type = list
