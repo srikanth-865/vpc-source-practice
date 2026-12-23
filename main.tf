@@ -56,13 +56,16 @@ resource "aws_subnet" "private" {
 # 1. Create the Route Table
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
-
-  tags = "${local.Name}-public"
+tags = {
+   Name = "${local.Name}-public"
+}
 }
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
 
-  tags = "${local.Name}-private"
+  tags = {
+    Name = "${local.Name}-private"
+}
 }
 
