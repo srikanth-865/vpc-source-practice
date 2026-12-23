@@ -57,5 +57,12 @@ resource "aws_subnet" "private" {
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
-  tags = local.Name
+  tags = "${local.Name}-public"
 }
+
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.main.id
+
+  tags = "${local.Name}-private"
+}
+
