@@ -78,6 +78,7 @@ resource "aws_route_table_association" "public_subnet" {
 }
 
 resource "aws_route_table_association" "private_subnet" {
+  count = length(var.private_subnet_cidr)
   subnet_id      = aws_subnet.private.id[count.index].id
   route_table_id = aws_route_table.private.id
 }
