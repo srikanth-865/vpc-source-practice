@@ -72,7 +72,8 @@ resource "aws_route_table" "private" {
 
 # Associate with a Subnet separately
 resource "aws_route_table_association" "public_subnet" {
-  subnet_id      = aws_subnet.public.id
+  count = length(var.public_subnet_cidr)
+  subnet_id      = aws_subnet.public.id[count.index]
   route_table_id = aws_route_table.public.id
 }
 
