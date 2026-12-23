@@ -46,7 +46,7 @@ resource "aws_subnet" "private" {
     var.public_subnet_tags,
     local.common_tags,
        {
-    Name =  "${local.Name}-Public- ${split("-",local.zone_id[count.index])[2]}" # for split function we get specific "1a" so output is roboshop-dev-public-1a
+    Name =  "${local.Name}-Private- ${split("-",local.zone_id[count.index])[2]}" # for split function we get specific "1a" so output is roboshop-dev-public-1a
     }
     
   )
