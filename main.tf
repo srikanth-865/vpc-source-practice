@@ -35,3 +35,20 @@ resource "aws_subnet" "public" {
   )
 } 
 
+resource "aws_subnet" "public" {
+  count = length(var.private_subnet_cidr)
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = var.private_subnet_cidr[count.index]
+  availability_zone       = local.zone_id[count.index]
+  map_public_ip_on_launch = false
+
+  tags = merge(
+    var.public_subnet_tags,
+    local.common_tags,
+       {
+    Name =  "${local.Name}-Public- ${split("-",local.zone_id[count.index])[2]}" # for split function we get specific "1a" so output is roboshop-dev-public-1a
+    }
+    
+  )
+} 
+
